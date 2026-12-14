@@ -1,0 +1,98 @@
+# ТЗ: Глобальний пошук у котобазах гравців (PW+ 1.3.6 / 1.4.6)
+
+## Мета
+Реалізувати вбудовану клієнтсько-серверну систему пошуку предметів серед усіх активних котобаз (торгових котів) на сервері. Гравець швидко знаходить потрібний товар без ручного обходу десятків крамниць, але сама покупка/продаж залишається виключно при особистій взаємодії з котобазою.
+
+## 0. Обов’язковий аудит перед розробкою
+Перевірити клієнтську та серверну частини й повідомити до початку кодингу, якщо функція потребує суттєвої переробки протоколу (запропонувати оптимальну архітектуру, а не спрощувати мовчки):
+- Як сервер зберігає та оновлює список активних котобаз (у пам’яті `gamed`/`gdeliveryd` чи окремий індекс).
+- Як клієнт отримує дані про асортимент котобаз (потрібен легкий пошуковий запит/пакет без навантаження на основний ігровий потік, з лімітом на частоту запитів — rate limit).
+- Як реалізовані на карті маркери координат і штатний автошлях (auto-route) до точки.
+
+## 1. Пошук і фільтрація
+- **Поля пошуку:**
+  - за назвою предмета (частковий збіг / автопідказка);
+  - за ID предмета.
+- **Перемикач типу пропозицій:** `Продаж` (Sell) / `Купівля` (Buy) — відображаються окремо.
+- **Сортування та фільтри:**
+  - сортування за ціною (від дешевших / від дорожчих), за кількістю або часом оновлення;
+  - фільтр за локацією / доступністю (опційно) та кнопка «Оновити» (`Refresh`).
+- **Видача:** відображення всіх знайдених активних пропозицій (із пагінацією або скролом, якщо результатів багато).
+
+## 2. Таблиця результатів
+Кожен рядок пропозиції повинен містити:
+- іконку та назву предмета;
+- кількість (Qty);
+- ціну за одиницю та загальну вартість;
+- нік персонажа-продавця;
+- назву котобази (якщо задана);
+- координати (і назву локації, наприклад `West City, 528 654`);
+- час актуальності даних (наприклад, `2m ago`, якщо технічно можливо);
+- кнопку дії: «Показати на карті» / «Маршрут» (`Locate`).
+
+## 3. Взаємодія з котобазою та жорсткі обмеження
+- **Навігація:** вибір результату ставить мітку котобази на карті світу / мінікарті; за можливості запускає автошлях до обраних координат.
+- **Торгівля лише на місці:** гравець самостійно підходить до кота; купівля/продаж відбуваються **виключно** через стандартне ігрове вікно котобази.
+- **Що суворо заборонено (не глобальний аукціон):**
+  - жодної дистанційної купівлі, продажу чи оплати через вікно пошуку;
+  - жодного резервування предметів.
+- **Актуальність індексу:** при закритті котобази, виході персонажа або зміні асортименту/цін неактуальні пропозиції мають вчасно оновлюватися або видалятися з пошуку.
+
+## 4. Етапи реалізації
+1. **Етап 1 (Серверний індекс і базовий пошук):** збір індексу активних котобаз, пошуковий пакет (за ID/назвою, поділ Sell/Buy), своєчасне очищення закритих котів.
+2. **Етап 2 (Клієнтське UI):** вікно пошуку, таблиця з усіма полями, сортування за ціною, пагінація/оновлення.
+3. **Етап 3 (Навігація та полірування):** мітка на карті + автошлях, відображення часу актуальності, rate-limiting на запити пошуку.
+
+## 5. Критерії приймання та документація
+- **Критерії приймання:** пошук працює за назвою та ID, окремо показує Sell/Buy, коректно сортує за ціною, закриті котобази зникають із видачі, кнопка `Locate` позначає точку на карті/веде до кота, дистанційна купівля неможлива.
+- **Документація (`.md`):** змінені серверні та клієнтські файли, формат мережевих пакетів, механіка оновлення/очищення індексу, інструкція з тестування.
+# Spec: Global Catshop Search in PW+ Client (1.3.6 / 1.4.6)
+
+
+
+## Goal
+Implement a built-in client/server search system across all active player catshops (stalls). Players should be able to find needed items without manually checking dozens of shops, while preserving in-person trading and social interaction.
+
+## 0. Mandatory Pre-Implementation Audit
+Inspect both client and server architecture and report before coding if anything requires major protocol/engine rework (propose an architecture instead of silently simplifying):
+- How the server tracks active catshops and their inventory (in-memory in `gamed`/`gdeliveryd` vs. a dedicated search index).
+- How search queries/responses will be sent to the client (lightweight packets with pagination and rate-limiting so they don't impact main server performance).
+- How world map pins and client auto-pathing (auto-route) to coordinates work.
+
+## 1. Search & Filtering
+- **Search inputs:**
+  - by item name (partial match / autocomplete);
+  - by item ID.
+- **Offer type toggle:** separate `Sell` and `Buy` tabs/views.
+- **Sorting & Filters:**
+  - sort by unit/total price (ascending/descending), quantity, or last updated;
+  - `Refresh` button and optional location/category filters.
+- **Results:** display all matching active offers (with pagination or scrolling for large result sets).
+
+## 2. Search Results Table
+Each offer row must display:
+- item icon and name;
+- quantity;
+- unit price and total price;
+- seller character name;
+- catshop title (if available);
+- coordinates (and zone name, e.g., `West City, 528 654`);
+- data freshness / last updated timestamp (e.g., `2m ago`, if technically feasible);
+- action button: `Locate` (mark on map / start auto-route).
+
+## 3. Catshop Interaction & Strict Constraints
+- **Navigation:** selecting a result marks the catshop location on the map; if supported, triggers auto-pathing to the selected catshop.
+- **In-person trading only:** the player must physically travel to the seller; buying and selling happen **exclusively** through the standard in-game catshop window.
+- **Strictly prohibited (this is NOT a global auction house):**
+  - no remote buying, selling, or currency transfer from the search window;
+  - no item reservation/locking.
+- **Index freshness:** closed catshops, logged-out sellers, and sold-out/modified items must be updated or removed promptly from search results.
+
+## 4. Phased Rollout
+1. **Stage 1 (Server Index & Core Search):** active catshop indexing, search request/response protocol (name/ID, Sell/Buy split), cleanup on shop close/update.
+2. **Stage 2 (Client UI):** search window, full results table, price sorting, pagination/refresh.
+3. **Stage 3 (Navigation & Polish):** map pin + auto-route integration, freshness timestamps, query rate-limiting.
+
+## 5. Acceptance Criteria & Handover
+- **Acceptance Criteria:** search works by item name and ID, separates Sell/Buy offers, sorts accurately by price, removes closed/empty catshops, `Locate` marks the map/routes to the seller, and no remote purchasing is possible.
+- **Post-Implementation Docs (`.md`):** modified server/client files, packet structure, index update/eviction logic, and verification steps.
