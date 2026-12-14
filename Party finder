@@ -1,0 +1,827 @@
+# PW — Party Finder (Пошук групи)
+
+## 1. Призначення системи
+
+Party Finder — це інструмент для створення груп і пошуку гравців для спільної активності.
+
+Основна мета:
+- спростити пошук гравців для проходження підземель, босів та інших активностей;
+- зменшити кількість повідомлень про набір у світовому чаті;
+- зберегти звичні механіки групи Perfect World;
+- зробити пошук групи зручнішим, орієнтуючись насамперед на систему Aion.
+
+Party Finder не замінює стандартну систему груп та запрошень PW, а доповнює її.
+
+**Головний принцип:** гравцеві не потрібно заздалегідь створювати групу в PW. Він може відкрити Party Finder, створити оголошення про набір і поступово зібрати групу з нуля.
+
+## 2. Створення оголошення
+
+Гравець, який хоче організувати групу, відкриває вікно Party Finder і натискає кнопку «Створити групу».
+
+Після цього він заповнює параметри оголошення.
+
+Доступні поля:
+
+- **Назва активності** — довільний текст, без обов'язкового вибору з готового списку категорій.
+- **Тип групи** — Party або Alliance.
+- **Коментар** — довільний додатковий текст.
+- **Бажаний рівень** — необов'язкова інформація.
+- **Бажані класи** — необов'язкова інформація.
+
+Бажаний рівень і класи є лише інформаційними побажаннями організатора. Вони не повинні автоматично блокувати подання заявок.
+
+Після створення оголошення організатор стає його власником і майбутнім лідером групи.
+
+На момент створення оголошення фактичної групи PW ще може не існувати. Party Finder самостійно зберігає інформацію про набір і кількість учасників.
+
+Приклади початкового стану:
+- Party — 1/6.
+- Alliance — 1/24.
+
+Максимальну кількість учасників необхідно звірити з фактичними можливостями цієї версії PW.
+
+Один персонаж може мати лише одне активне оголошення Party Finder.
+
+Усі гравці сервера можуть бачити оголошення незалежно від власного рівня, класу чи інших характеристик.
+
+## 3. Публікація у світовому чаті
+
+Після створення оголошення система автоматично публікує повідомлення у світовому чаті від імені персонажа-організатора.
+
+Це потрібно для того, щоб поєднати нову систему Party Finder зі звичним для гравців способом пошуку груп через світовий чат.
+
+Важливі правила:
+
+- Для публікації через Party Finder не потрібен рупор.
+- Повідомлення містить лише назву активності та кількість учасників.
+- Коментар до оголошення не повинен передаватися у світовий чат.
+- Повідомлення повинно містити клікабельне посилання на відповідне оголошення Party Finder.
+
+Приклад:
+
+«PlayerName: Шукаємо групу на Фрост! Party 1/6. [Переглянути оголошення]»
+
+Після натискання на посилання відкривається вікно Party Finder з конкретним оголошенням. Гравець може переглянути його деталі та самостійно подати заявку.
+
+Посилання повинно вести саме на відповідне активне оголошення, а не просто відкривати загальний список.
+
+Якщо оголошення вже закрите або група заповнена, система повинна повідомити про недоступність набору.
+
+### 3.1. Ручне оновлення повідомлення
+
+Організатор повинен мати можливість вручну повторно опублікувати оголошення у світовому чаті за допомогою кнопки «Оновити у світовому чаті».
+
+Це дозволяє нагадати про набір, якщо початкове повідомлення вже загубилося серед інших повідомлень.
+
+### 3.2. Захист від спаму та обмеження публікацій
+
+Оскільки публікація через Party Finder не потребує рупора, необхідно передбачити захист від використання системи як безкоштовної заміни звичайного світового чату.
+
+Погоджені обмеження:
+
+- **5 хвилин** — спільний період очікування між будь-якими публікаціями Party Finder від одного персонажа.
+- Обмеження поширюється як на автоматичні повідомлення після створення оголошення, так і на ручне оновлення.
+- Створення нового оголошення не має окремого п'ятихвилинного обмеження.
+- Якщо персонаж створює оголошення під час активного КД публікації, саме оголошення створюється, але повідомлення у світовий чат не надсилається.
+- Ручне оновлення стає доступним після завершення КД.
+- Повторне створення оголошень не повинно дозволяти обходити обмеження публікацій.
+
+Додатково передбачити хвилинний захист від дублювання однакового тексту у світовому чаті, якщо це можливо реалізувати на рівні механізму чату.
+
+## 4. Список оголошень
+
+У головному вікні Party Finder відображаються всі активні оголошення.
+
+Для кожного оголошення показуються:
+
+- назва активності;
+- тип групи (Party / Alliance);
+- ім'я організатора або поточного лідера;
+- поточний склад групи та класи учасників;
+- кількість учасників і максимальна місткість групи;
+- коментар;
+- бажаний рівень і класи, якщо вони вказані.
+
+На початку набору, коли стандартної групи PW ще немає, відображається організатор та кількість учасників 1/6 або 1/24 відповідно до обраного типу.
+
+### 4.1. Фільтрація та сортування
+
+У першій версії передбачити:
+
+- фільтр за типом групи: Party / Alliance;
+- сортування за датою створення або останнього оновлення назви — найновіші зверху.
+
+Пошук за назвою активності та додаткові фільтри за рівнем, класом чи спорядженням у першій версії не потрібні.
+
+### 4.2. Автоматичне оновлення складу
+
+Інформація про склад групи повинна автоматично оновлюватися відповідно до реального стану групи у грі.
+
+Якщо гравець приєднався або залишив групу через стандартну систему PW, Party Finder повинен відобразити ці зміни.
+
+Зміни складу групи та кількості учасників не повинні переміщувати оголошення на початок списку.
+
+## 5. Подання заявок
+
+Гравець може подати заявку на вступ до будь-якого активного оголошення.
+
+Правила:
+
+- Гравець може одночасно подавати заявки на необмежену кількість різних оголошень.
+- На одне конкретне оголошення від одного персонажа може існувати лише одна активна заявка.
+- Кількість заявок на одне оголошення не обмежується.
+- Після відхилення заявки організатором гравець може подати її повторно.
+- Бажаний рівень і класи, зазначені організатором, не блокують подання заявки автоматично.
+
+Організатор повинен бачити інформацію про кандидата:
+
+- ім'я персонажа;
+- клас та іконку класу;
+- рівень;
+- фракцію або гільдію, якщо відповідні дані доступні.
+
+Не потрібно відображати екіпірування, бойові характеристики, рейтинг спорядження чи інші додаткові показники кандидата.
+
+## 6. Прийняття та відхилення заявок
+
+Обробляти заявки може лише організатор або поточний лідер групи.
+
+### 6.1. Прийняття заявки
+
+Після натискання організатором кнопки «Прийняти» система повинна відправити кандидату звичайне стандартне запрошення до групи Perfect World.
+
+Далі використовується стандартна механіка PW:
+
+- кандидат отримує звичайне вікно запрошення посередині екрана;
+- може погодитися або відмовитися;
+- у разі згоди приєднується до групи стандартним способом;
+- у разі відмови залишається поза групою.
+
+Якщо групи PW ще не існує, її створення та вступ першого кандидата повинні відбуватися через сумісний зі стандартними механіками PW процес запрошення.
+
+Таймер очікування відповіді та інші особливості запрошення повинні відповідати стандартній реалізації клієнта й сервера PW. Не потрібно створювати окрему систему запрошень.
+
+Важливо: заявка отримує статус «Прийнято» лише після фактичного вступу гравця до групи. Саме натискання організатором кнопки «Прийняти» ще не означає, що кандидат приєднався.
+
+### 6.2. Відхилення заявки
+
+Після натискання «Відхилити»:
+
+- заявка закривається;
+- кандидат отримує повідомлення у чаті про відхилення;
+- кандидат може подати нову заявку на це оголошення.
+
+## 7. Статуси заявок
+
+У вікні Party Finder повинні відображатися заявки та їхні статуси:
+
+- **Очікує** — заявка подана, але ще не оброблена організатором.
+- **Прийнято** — кандидат прийняв стандартне запрошення та фактично приєднався до групи.
+- **Відхилено** — організатор відхилив заявку.
+- **Відмовився** — кандидат відмовився від стандартного запрошення.
+- **Скасовано** — заявка була автоматично скасована через закриття оголошення або іншу відповідну подію.
+
+## 8. Повідомлення та сповіщення
+
+Передбачити такі повідомлення:
+
+- Організатор отримує сповіщення у чаті про нову заявку із зазначенням імені, класу та рівня кандидата.
+- Кандидат отримує сповіщення у чаті, якщо його заявку відхилено.
+- Після прийняття заявки кандидату надсилається стандартне запрошення PW.
+- Якщо оголошення закривається, усі гравці з невирішеними заявками отримують повідомлення про скасування.
+
+На кнопці Party Finder бажано передбачити лічильник непрочитаних або нових заявок.
+
+## 9. Редагування оголошення
+
+Поки оголошення активне, організатор або поточний лідер може редагувати:
+
+- назву активності;
+- коментар;
+- бажаний рівень;
+- бажані класи.
+
+Тип групи (Party / Alliance) змінювати не можна. Якщо потрібно змінити тип, необхідно закрити поточне оголошення та створити нове.
+
+Правила оновлення позиції в списку:
+
+- Зміна назви активності оновлює час оголошення та переміщує його на початок списку.
+- Зміна коментаря, бажаного рівня або класів не переміщує оголошення на початок.
+- Зміна складу групи не переміщує оголошення на початок.
+
+Зміна назви сама по собі не повинна обходити п'ятихвилинне обмеження публікації у світовому чаті.
+
+## 10. Автоматичне закриття оголошення
+
+Оголошення автоматично закривається, якщо:
+
+1. Група заповнилася повністю.
+2. Організатор або поточний лідер виходить із гри.
+3. Створену групу розформовано.
+4. Організатор або поточний лідер самостійно закриває оголошення.
+
+Окремий таймер неактивності або автоматичне закриття через певний час не потрібні.
+
+Після закриття оголошення всі невирішені заявки на нього автоматично скасовуються.
+
+Після закриття персонаж може створити нове оголошення.
+
+## 11. Зміна лідера групи
+
+Якщо лідер передає лідерство іншому учаснику групи:
+
+- оголошення залишається активним;
+- ім'я лідера в оголошенні автоматично змінюється;
+- новий лідер автоматично отримує права керування оголошенням;
+- новий лідер може переглядати, приймати та відхиляти заявки;
+- усі інші параметри оголошення зберігаються.
+
+Оголошення має бути пов'язане з поточною групою та її актуальним лідером, а не назавжди з персонажем, який його спочатку створив.
+
+## 12. Взаємодія зі стандартною системою груп PW
+
+Party Finder не повинен перехоплювати або замінювати стандартні механіки запрошення до групи.
+
+Після створення оголошення Party Finder може існувати окремо від стандартної групи PW, поки організатор поступово збирає заявки.
+
+Після прийняття першого кандидата система повинна використовувати стандартний механізм запрошення PW для створення групи та вступу учасника.
+
+Надалі всі учасники приєднуються через стандартні запрошення PW.
+
+Якщо організатор запрошує гравця стандартним способом, поза Party Finder, такий гравець приєднується до групи звичайним способом. Party Finder автоматично оновлює склад і кількість учасників.
+
+Якщо внаслідок звичайних запрошень група заповнюється, оголошення автоматично закривається, а невирішені заявки скасовуються.
+
+Якщо гравець фактично приєднався до будь-якої групи через Party Finder, усі його інші активні заявки на інші оголошення автоматично скасовуються.
+
+## 13. Технічні моменти для перевірки
+
+Перед реалізацією необхідно перевірити наявні механізми клієнта та сервера:
+
+- фактичну максимальну кількість учасників Party та Alliance у цій версії PW;
+- можливість створення оголошення без попереднього створення стандартної групи;
+- можливість організувати вступ першого кандидата через стандартний механізм запрошення PW;
+- особливості створення Alliance з нуля та його сумісність із системою Party Finder;
+- можливість відстежувати зміну лідера;
+- можливість відстежувати вступ і вихід учасників незалежно від способу запрошення;
+- можливість інтеграції з механізмом стандартного запрошення;
+- можливість створення клікабельного внутрішнього посилання у світовому чаті;
+- доступний механізм надсилання повідомлень у світовий чат без витрати рупора;
+- поведінку стандартного запрошення у разі відмови або відсутності відповіді.
+
+Необхідно використовувати наявні механізми PW там, де це можливо, а не дублювати стандартну функціональність.
+
+Якщо певна можливість відсутня, спочатку потрібно визначити спосіб її реалізації та сумісність із клієнтом.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+# PW — Party Finder (Group Search)
+
+## 1. System Purpose
+
+Party Finder is a tool for creating groups and finding players for joint activities.
+
+Main goals:
+- simplify finding players for dungeons, bosses, and other activities;
+- reduce the number of recruitment messages in world chat;
+- preserve the familiar Perfect World group mechanics;
+- make group search more convenient, primarily drawing on the Aion system.
+
+Party Finder does not replace the standard PW group and invitation system; it supplements it.
+
+**Main principle:** a player does not need to create a PW group in advance. They can open Party Finder, create a recruitment listing, and gradually assemble a group from scratch.
+
+## 2. Creating a Listing
+
+A player who wants to organize a group opens the Party Finder window and clicks the "Create Group" button.
+
+After that, they fill in the listing parameters.
+
+Available fields:
+
+- **Activity name** — arbitrary text, without a mandatory selection from a predefined category list.
+- **Group type** — Party or Alliance.
+- **Comment** — arbitrary additional text.
+- **Desired level** — optional information.
+- **Desired classes** — optional information.
+
+Desired level and classes are only informational preferences from the organizer. They must not automatically block application submission.
+
+After creating the listing, the organizer becomes its owner and the future group leader.
+
+At the moment the listing is created, an actual PW group may not exist yet. Party Finder independently stores information about the recruitment and the number of participants.
+
+Examples of the initial state:
+- Party — 1/6.
+- Alliance — 1/24.
+
+The maximum number of participants must be verified against the actual capabilities of this PW version.
+
+One character can have only one active Party Finder listing.
+
+All players on the server can see listings regardless of their own level, class, or other characteristics.
+
+## 3. Publishing to World Chat
+
+After a listing is created, the system automatically publishes a message to world chat on behalf of the organizer character.
+
+This is needed to connect the new Party Finder system with the familiar way players search for groups via world chat.
+
+Important rules:
+
+- Publishing via Party Finder does not require a megaphone.
+- The message contains only the activity name and the number of participants.
+- The listing comment must not be transmitted to world chat.
+- The message must contain a clickable link to the corresponding Party Finder listing.
+
+Example:
+
+"PlayerName: Looking for a group for Frost! Party 1/6. [View listing]"
+
+After clicking the link, the Party Finder window opens with the specific listing. The player can view its details and submit an application independently.
+
+The link must lead to the corresponding active listing, not simply open the general list.
+
+If the listing is already closed or the group is full, the system must report that recruitment is unavailable.
+
+### 3.1. Manual Message Refresh
+
+The organizer must be able to manually republish the listing to world chat using the "Refresh in World Chat" button.
+
+This allows them to remind players about the recruitment if the initial message has already been lost among other messages.
+
+### 3.2. Anti-Spam and Publication Limits
+
+Since publishing via Party Finder does not require a megaphone, protection must be provided against using the system as a free replacement for regular world chat.
+
+Agreed restrictions:
+
+- **5 minutes** — a shared waiting period between any Party Finder publications from one character.
+- The restriction applies both to automatic messages after creating a listing and to manual refresh.
+- Creating a new listing does not have a separate five-minute restriction.
+- If a character creates a listing during an active publication cooldown, the listing itself is created, but the world chat message is not sent.
+- Manual refresh becomes available after the cooldown ends.
+- Recreating listings must not allow bypassing publication limits.
+
+Additionally, provide one-minute protection against duplicate identical text in world chat, if this can be implemented at the chat mechanism level.
+
+## 4. Listing List
+
+The main Party Finder window displays all active listings.
+
+For each listing, the following are shown:
+
+- activity name;
+- group type (Party / Alliance);
+- name of the organizer or current leader;
+- current group composition and participant classes;
+- number of participants and maximum group capacity;
+- comment;
+- desired level and classes, if specified.
+
+At the start of recruitment, when no standard PW group exists yet, the organizer and the participant count 1/6 or 1/24 are displayed according to the selected type.
+
+### 4.1. Filtering and Sorting
+
+In the first version, provide:
+
+- filter by group type: Party / Alliance;
+- sorting by creation date or last title update — newest first.
+
+Search by activity name and additional filters by level, class, or equipment are not needed in the first version.
+
+### 4.2. Automatic Composition Update
+
+Information about group composition must update automatically according to the real state of the group in the game.
+
+If a player joined or left the group through the standard PW system, Party Finder must reflect these changes.
+
+Changes to group composition and participant count must not move the listing to the top of the list.
+
+## 5. Submitting Applications
+
+A player can submit an application to join any active listing.
+
+Rules:
+
+- A player can simultaneously submit applications to an unlimited number of different listings.
+- For one specific listing, only one active application per character may exist.
+- The number of applications for one listing is unlimited.
+- After an organizer rejects an application, the player can submit it again.
+- The desired level and classes specified by the organizer do not automatically block application submission.
+
+The organizer must see information about the candidate:
+
+- character name;
+- class and class icon;
+- level;
+- faction or guild, if the relevant data is available.
+
+There is no need to display equipment, combat stats, gear score, or other additional candidate metrics.
+
+## 6. Accepting and Rejecting Applications
+
+Only the organizer or the current group leader can process applications.
+
+### 6.1. Accepting an Application
+
+After the organizer clicks the "Accept" button, the system must send the candidate a normal standard Perfect World group invitation.
+
+Then the standard PW mechanics are used:
+
+- the candidate receives a normal invitation window in the center of the screen;
+- they can accept or decline;
+- if they accept, they join the group in the standard way;
+- if they decline, they remain outside the group.
+
+If a PW group does not exist yet, its creation and the first candidate's join must occur through an invitation process compatible with standard PW mechanics.
+
+The response timeout and other invitation features must match the standard PW client and server implementation. There is no need to create a separate invitation system.
+
+Important: an application receives the "Accepted" status only after the player actually joins the group. The organizer clicking "Accept" alone does not mean the candidate has joined.
+
+### 6.2. Rejecting an Application
+
+After clicking "Reject":
+
+- the application is closed;
+- the candidate receives a chat notification about the rejection;
+- the candidate can submit a new application for this listing.
+
+## 7. Application Statuses
+
+The Party Finder window must display applications and their statuses:
+
+- **Pending** — the application has been submitted but has not yet been processed by the organizer.
+- **Accepted** — the candidate accepted the standard invitation and actually joined the group.
+- **Rejected** — the organizer rejected the application.
+- **Declined** — the candidate declined the standard invitation.
+- **Canceled** — the application was automatically canceled due to listing closure or another relevant event.
+
+## 8. Messages and Notifications
+
+Provide the following messages:
+
+- The organizer receives a chat notification about a new application, indicating the candidate's name, class, and level.
+- The candidate receives a chat notification if their application is rejected.
+- After an application is accepted, the candidate is sent a standard PW invitation.
+- If a listing is closed, all players with unresolved applications receive a cancellation notification.
+
+On the Party Finder button, it is desirable to provide a counter for unread or new applications.
+
+## 9. Editing a Listing
+
+While the listing is active, the organizer or current leader can edit:
+
+- activity name;
+- comment;
+- desired level;
+- desired classes.
+
+The group type (Party / Alliance) cannot be changed. If the type needs to be changed, the current listing must be closed and a new one created.
+
+Rules for updating position in the list:
+
+- Changing the activity name updates the listing time and moves it to the top of the list.
+- Changing the comment, desired level, or classes does not move the listing to the top.
+- Changing the group composition does not move the listing to the top.
+
+Changing the title by itself must not bypass the five-minute world chat publication limit.
+
+## 10. Automatic Listing Closure
+
+A listing closes automatically if:
+
+1. The group becomes full.
+2. The organizer or current leader logs out of the game.
+3. The created group is disbanded.
+4. The organizer or current leader closes the listing manually.
+
+No separate inactivity timer or automatic closure after a certain time is needed.
+
+After a listing is closed, all unresolved applications for it are automatically canceled.
+
+After closure, the character can create a new listing.
+
+## 11. Changing the Group Leader
+
+If the leader transfers leadership to another group member:
+
+- the listing remains active;
+- the leader's name in the listing changes automatically;
+- the new leader automatically receives listing management rights;
+- the new leader can view, accept, and reject applications;
+- all other listing parameters are preserved.
+
+The listing must be tied to the current group and its current leader, not permanently to the character who originally created it.
+
+## 12. Interaction with the Standard PW Group System
+
+Party Finder must not intercept or replace the standard group invitation mechanics.
+
+After a listing is created, Party Finder may exist separately from the standard PW group while the organizer gradually collects applications.
+
+After the first candidate is accepted, the system must use the standard PW invitation mechanism to create the group and admit the participant.
+
+Thereafter, all participants join via standard PW invitations.
+
+If the organizer invites a player in the standard way, outside Party Finder, that player joins the group normally. Party Finder automatically updates the composition and participant count.
+
+If the group becomes full as a result of normal invitations, the listing closes automatically and unresolved applications are canceled.
+
+If a player actually joins any group via Party Finder, all their other active applications for other listings are automatically canceled.
+
+## 13. Technical Points to Verify
+
+Before implementation, the existing client and server mechanisms must be verified:
+
+- the actual maximum number of Party and Alliance participants in this PW version;
+- the ability to create a listing without first creating a standard group;
+- the ability to arrange the first candidate's join through the standard PW invitation mechanism;
+- specifics of creating an Alliance from scratch and its compatibility with the Party Finder system;
+- the ability to track leader changes;
+- the ability to track participant joins and leaves regardless of the invitation method;
+- the ability to integrate with the standard invitation mechanism;
+- the ability to create a clickable internal link in world chat;
+- the available mechanism for sending world chat messages without consuming a megaphone;
+- the behavior of the standard invitation in case of decline or no response.
+
+Existing PW mechanisms must be used where possible, rather than duplicating standard functionality.
+
+If a certain capability is absent, the method of implementing it and client compatibility must first be determined.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# PW — Party Finder (Поиск группы)
+
+## 1. Назначение системы
+
+Party Finder — это инструмент для создания групп и поиска игроков для совместной активности.
+
+Основная цель:
+- упростить поиск игроков для прохождения подземелий, боссов и других активностей;
+- уменьшить количество сообщений о наборе в мировом чате;
+- сохранить привычные механики группы Perfect World;
+- сделать поиск группы удобнее, ориентируясь прежде всего на систему Aion.
+
+Party Finder не заменяет стандартную систему групп и приглашений PW, а дополняет её.
+
+**Главный принцип:** игроку не нужно заранее создавать группу в PW. Он может открыть Party Finder, создать объявление о наборе и постепенно собрать группу с нуля.
+
+## 2. Создание объявления
+
+Игрок, который хочет организовать группу, открывает окно Party Finder и нажимает кнопку «Создать группу».
+
+После этого он заполняет параметры объявления.
+
+Доступные поля:
+
+- **Название активности** — произвольный текст, без обязательного выбора из готового списка категорий.
+- **Тип группы** — Party или Alliance.
+- **Комментарий** — произвольный дополнительный текст.
+- **Желаемый уровень** — необязательная информация.
+- **Желаемые классы** — необязательная информация.
+
+Желаемый уровень и классы являются лишь информационными пожеланиями организатора. Они не должны автоматически блокировать подачу заявок.
+
+После создания объявления организатор становится его владельцем и будущим лидером группы.
+
+На момент создания объявления фактической группы PW ещё может не существовать. Party Finder самостоятельно хранит информацию о наборе и количестве участников.
+
+Примеры начального состояния:
+- Party — 1/6.
+- Alliance — 1/24.
+
+Максимальное количество участников необходимо сверить с фактическими возможностями этой версии PW.
+
+Один персонаж может иметь только одно активное объявление Party Finder.
+
+Все игроки сервера могут видеть объявления независимо от собственного уровня, класса или других характеристик.
+
+## 3. Публикация в мировом чате
+
+После создания объявления система автоматически публикует сообщение в мировом чате от имени персонажа-организатора.
+
+Это нужно для того, чтобы связать новую систему Party Finder с привычным для игроков способом поиска групп через мировой чат.
+
+Важные правила:
+
+- Для публикации через Party Finder не нужен рупор.
+- Сообщение содержит только название активности и количество участников.
+- Комментарий к объявлению не должен передаваться в мировой чат.
+- Сообщение должно содержать кликабельную ссылку на соответствующее объявление Party Finder.
+
+Пример:
+
+«PlayerName: Ищем группу на Фрост! Party 1/6. [Просмотреть объявление]»
+
+После нажатия на ссылку открывается окно Party Finder с конкретным объявлением. Игрок может просмотреть его детали и самостоятельно подать заявку.
+
+Ссылка должна вести именно на соответствующее активное объявление, а не просто открывать общий список.
+
+Если объявление уже закрыто или группа заполнена, система должна сообщить о недоступности набора.
+
+### 3.1. Ручное обновление сообщения
+
+Организатор должен иметь возможность вручную повторно опубликовать объявление в мировом чате с помощью кнопки «Обновить в мировом чате».
+
+Это позволяет напомнить о наборе, если первоначальное сообщение уже затерялось среди других сообщений.
+
+### 3.2. Защита от спама и ограничения публикаций
+
+Поскольку публикация через Party Finder не требует рупора, необходимо предусмотреть защиту от использования системы как бесплатной замены обычного мирового чата.
+
+Согласованные ограничения:
+
+- **5 минут** — общий период ожидания между любыми публикациями Party Finder от одного персонажа.
+- Ограничение распространяется как на автоматические сообщения после создания объявления, так и на ручное обновление.
+- Создание нового объявления не имеет отдельного пятиминутного ограничения.
+- Если персонаж создаёт объявление во время активного КД публикации, само объявление создаётся, но сообщение в мировой чат не отправляется.
+- Ручное обновление становится доступным после завершения КД.
+- Повторное создание объявлений не должно позволять обходить ограничения публикаций.
+
+Дополнительно предусмотреть минутную защиту от дублирования одинакового текста в мировом чате, если это возможно реализовать на уровне механизма чата.
+
+## 4. Список объявлений
+
+В главном окне Party Finder отображаются все активные объявления.
+
+Для каждого объявления показываются:
+
+- название активности;
+- тип группы (Party / Alliance);
+- имя организатора или текущего лидера;
+- текущий состав группы и классы участников;
+- количество участников и максимальная вместимость группы;
+- комментарий;
+- желаемый уровень и классы, если они указаны.
+
+В начале набора, когда стандартной группы PW ещё нет, отображается организатор и количество участников 1/6 или 1/24 в соответствии с выбранным типом.
+
+### 4.1. Фильтрация и сортировка
+
+В первой версии предусмотреть:
+
+- фильтр по типу группы: Party / Alliance;
+- сортировку по дате создания или последнего обновления названия — самые новые сверху.
+
+Поиск по названию активности и дополнительные фильтры по уровню, классу или снаряжению в первой версии не нужны.
+
+### 4.2. Автоматическое обновление состава
+
+Информация о составе группы должна автоматически обновляться в соответствии с реальным состоянием группы в игре.
+
+Если игрок присоединился или покинул группу через стандартную систему PW, Party Finder должен отобразить эти изменения.
+
+Изменения состава группы и количества участников не должны перемещать объявление в начало списка.
+
+## 5. Подача заявок
+
+Игрок может подать заявку на вступление в любое активное объявление.
+
+Правила:
+
+- Игрок может одновременно подавать заявки на неограниченное количество разных объявлений.
+- На одно конкретное объявление от одного персонажа может существовать только одна активная заявка.
+- Количество заявок на одно объявление не ограничивается.
+- После отклонения заявки организатором игрок может подать её повторно.
+- Желаемый уровень и классы, указанные организатором, не блокируют подачу заявки автоматически.
+
+Организатор должен видеть информацию о кандидате:
+
+- имя персонажа;
+- класс и иконку класса;
+- уровень;
+- фракцию или гильдию, если соответствующие данные доступны.
+
+Не нужно отображать экипировку, боевые характеристики, рейтинг снаряжения или другие дополнительные показатели кандидата.
+
+## 6. Принятие и отклонение заявок
+
+Обрабатывать заявки может только организатор или текущий лидер группы.
+
+### 6.1. Принятие заявки
+
+После нажатия организатором кнопки «Принять» система должна отправить кандидату обычное стандартное приглашение в группу Perfect World.
+
+Далее используется стандартная механика PW:
+
+- кандидат получает обычное окно приглашения посередине экрана;
+- может согласиться или отказаться;
+- в случае согласия присоединяется к группе стандартным способом;
+- в случае отказа остаётся вне группы.
+
+Если группы PW ещё не существует, её создание и вступление первого кандидата должны происходить через процесс приглашения, совместимый со стандартными механиками PW.
+
+Таймер ожидания ответа и другие особенности приглашения должны соответствовать стандартной реализации клиента и сервера PW. Не нужно создавать отдельную систему приглашений.
+
+Важно: заявка получает статус «Принято» только после фактического вступления игрока в группу. Само нажатие организатором кнопки «Принять» ещё не означает, что кандидат присоединился.
+
+### 6.2. Отклонение заявки
+
+После нажатия «Отклонить»:
+
+- заявка закрывается;
+- кандидат получает сообщение в чате об отклонении;
+- кандидат может подать новую заявку на это объявление.
+
+## 7. Статусы заявок
+
+В окне Party Finder должны отображаться заявки и их статусы:
+
+- **Ожидает** — заявка подана, но ещё не обработана организатором.
+- **Принято** — кандидат принял стандартное приглашение и фактически присоединился к группе.
+- **Отклонено** — организатор отклонил заявку.
+- **Отказался** — кандидат отказался от стандартного приглашения.
+- **Отменено** — заявка была автоматически отменена из-за закрытия объявления или другого соответствующего события.
+
+## 8. Сообщения и уведомления
+
+Предусмотреть следующие сообщения:
+
+- Организатор получает уведомление в чате о новой заявке с указанием имени, класса и уровня кандидата.
+- Кандидат получает уведомление в чате, если его заявка отклонена.
+- После принятия заявки кандидату отправляется стандартное приглашение PW.
+- Если объявление закрывается, все игроки с необработанными заявками получают сообщение об отмене.
+
+На кнопке Party Finder желательно предусмотреть счётчик непрочитанных или новых заявок.
+
+## 9. Редактирование объявления
+
+Пока объявление активно, организатор или текущий лидер может редактировать:
+
+- название активности;
+- комментарий;
+- желаемый уровень;
+- желаемые классы.
+
+Тип группы (Party / Alliance) изменять нельзя. Если нужно изменить тип, необходимо закрыть текущее объявление и создать новое.
+
+Правила обновления позиции в списке:
+
+- Изменение названия активности обновляет время объявления и перемещает его в начало списка.
+- Изменение комментария, желаемого уровня или классов не перемещает объявление в начало.
+- Изменение состава группы не перемещает объявление в начало.
+
+Изменение названия само по себе не должно обходить пятиминутное ограничение публикации в мировом чате.
+
+## 10. Автоматическое закрытие объявления
+
+Объявление автоматически закрывается, если:
+
+1. Группа заполнилась полностью.
+2. Организатор или текущий лидер выходит из игры.
+3. Созданная группа расформирована.
+4. Организатор или текущий лидер самостоятельно закрывает объявление.
+
+Отдельный таймер неактивности или автоматическое закрытие через определённое время не нужны.
+
+После закрытия объявления все необработанные заявки на него автоматически отменяются.
+
+После закрытия персонаж может создать новое объявление.
+
+## 11. Смена лидера группы
+
+Если лидер передаёт лидерство другому участнику группы:
+
+- объявление остаётся активным;
+- имя лидера в объявлении автоматически меняется;
+- новый лидер автоматически получает права управления объявлением;
+- новый лидер может просматривать, принимать и отклонять заявки;
+- все остальные параметры объявления сохраняются.
+
+Объявление должно быть связано с текущей группой и её актуальным лидером, а не навсегда с персонажем, который его изначально создал.
+
+## 12. Взаимодействие со стандартной системой групп PW
+
+Party Finder не должен перехватывать или заменять стандартные механики приглашения в группу.
+
+После создания объявления Party Finder может существовать отдельно от стандартной группы PW, пока организатор постепенно собирает заявки.
+
+После принятия первого кандидата система должна использовать стандартный механизм приглашения PW для создания группы и вступления участника.
+
+В дальнейшем все участники присоединяются через стандартные приглашения PW.
+
+Если организатор приглашает игрока стандартным способом, вне Party Finder, такой игрок присоединяется к группе обычным способом. Party Finder автоматически обновляет состав и количество участников.
+
+Если в результате обычных приглашений группа заполняется, объявление автоматически закрывается, а необработанные заявки отменяются.
+
+Если игрок фактически присоединился к любой группе через Party Finder, все его другие активные заявки на другие объявления автоматически отменяются.
+
+## 13. Технические моменты для проверки
+
+Перед реализацией необходимо проверить существующие механизмы клиента и сервера:
+
+- фактическое максимальное количество участников Party и Alliance в этой версии PW;
+- возможность создания объявления без предварительного создания стандартной группы;
+- возможность организовать вступление первого кандидата через стандартный механизм приглашения PW;
+- особенности создания Alliance с нуля и его совместимость с системой Party Finder;
+- возможность отслеживать смену лидера;
+- возможность отслеживать вступление и выход участников независимо от способа приглашения;
+- возможность интеграции с механизмом стандартного приглашения;
+- возможность создания кликабельной внутренней ссылки в мировом чате;
+- доступный механизм отправки сообщений в мировой чат без расхода рупора;
+- поведение стандартного приглашения в случае отказа или отсутствия ответа.
+
